@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family: Kanit; font-weight: 300; src: url(fonts/Kanit-Light.ttf); }
+  @font-face { font-family: Kanit; font-weight: 400; src: url(fonts/Kanit-Regular.ttf); }
+  @font-face { font-family: Kanit; font-weight: 500; src: url(fonts/Kanit-Medium.ttf); }
+  @font-face { font-family: Kanit; font-weight: 600; src: url(fonts/Kanit-SemiBold.ttf); }
+  @font-face { font-family: Kanit; font-weight: 700; src: url(fonts/Kanit-Bold.ttf); }
+  @font-face { font-family: Kanit; font-weight: 800; src: url(fonts/Kanit-ExtraBold.ttf); }
+  @font-face { font-family: Kanit; font-weight: 900; src: url(fonts/Kanit-Black.ttf); }
+
+  :root { --maroon: #7d1628; --maroon-deep: #5e0f1d; --ink: #1d1a1a; --gold: #f3d27a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: Kanit, sans-serif; position: relative; }
+
+  .photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1256px; overflow: hidden; }
+  .photo img { position: absolute; left: 0; top: 0; width: 1080px; height: 1256px; }
+  .photo .bg { object-fit: cover; }
+  /* soft haze behind the text column so it stays readable on any background */
+  .haze { position: absolute; inset: 0;
+    background:
+      radial-gradient(120% 70% at 0% 28%, rgba(255,240,232,.92) 0%, rgba(255,236,226,.78) 34%, rgba(255,230,220,.25) 58%, rgba(255,230,220,0) 72%); }
+  .bottom { position: absolute; left: 0; top: 1255px; width: 1080px; height: 665px; }
+
+  .brand { position: absolute; left: 56px; top: 46px; padding-left: 30px; border-left: 3px solid #3a3333; height: 172px; }
+  .brand h2 { font-weight: 600; font-size: 52px; letter-spacing: -0.5px; color: var(--ink); line-height: 1.15; }
+  .brand h2 span { color: var(--maroon); }
+  .brand p { font-weight: 600; font-size: 25px; color: #2b2424; line-height: 1.4; margin-top: 10px; }
+
+  .headline { position: absolute; left: 50px; top: 248px; width: 470px; }
+  .headline .rule { width: 120px; height: 3px; background: var(--maroon); border-radius: 2px; margin-bottom: 12px; opacity: .8; }
+  .headline .l1 { font-weight: 700; font-size: 50px; line-height: 1.22; color: var(--maroon); }
+  .headline .l2 { font-weight: 800; font-size: 112px; line-height: 1.06; color: var(--maroon); letter-spacing: -1px; }
+  .headline .l3 { font-weight: 800; font-size: 61px; line-height: 1.16; color: var(--maroon); white-space: nowrap; }
+
+  .sub { position: absolute; left: 52px; top: 548px; }
+  .sub .boat { display: inline-block; font-weight: 600; font-size: 34px; color: #fff; background: var(--maroon);
+               padding: 0 16px 2px; border-radius: 6px; line-height: 1.45; }
+  .sub .nauta { font-weight: 500; font-size: 25px; color: var(--ink); margin-top: 4px; letter-spacing: .2px; }
+
+  .slots { position: absolute; left: 52px; top: 640px; width: 440px; }
+  .slots .q { font-weight: 700; font-size: 33px; color: var(--maroon); line-height: 1.25; white-space: nowrap; }
+  .slots .q b { font-weight: 800; font-size: 42px; }
+  .ribbon { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 34px; color: #fff; line-height: 1.5;
+            background: var(--maroon); padding: 0 22px 2px 26px; clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%); }
+
+  /* world-stage badge: bottom-right, beside Dr.Pop */
+  .world { position: absolute; right: 20px; top: 858px; width: 310px; text-align: center; }
+  .world img { width: 292px; display: block; margin: 0 auto -8px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+  .world .tag { display: inline-block; font-weight: 700; font-size: 29px; color: #fff; line-height: 1.45;
+                padding: 2px 18px 4px; border-radius: 40px;
+                background: linear-gradient(180deg, #8c1a2e, #5e0f1d); border: 2px solid var(--gold);
+                box-shadow: 0 6px 14px rgba(0,0,0,.35); white-space: nowrap; }
+  .world .tag span { color: var(--gold); }
+</style>
+</head>
+<body>
+  <div class="photo">
+    <img class="bg" id="bg" src="BG_SRC">
+    <img id="subject" src="subject.png" style="display:SUBJECT_DISPLAY">
+    <div class="haze"></div>
+  </div>
+  <img class="bottom" src="bottom.png">
+
+  <div class="brand">
+    <h2>KWAN <span>&amp;</span> DR.POP</h2>
+    <p>ไลฟ์ขายสินค้า | โปรโมทแบรนด์<br>สร้างยอดขายให้ธุรกิจคุณ</p>
+  </div>
+
+  <div class="headline">
+    <div class="rule"></div>
+    <div class="l1">ให้แบรนด์ของคุณ</div>
+    <div class="l2">โดดเด่น</div>
+    <div class="l3">กลางเจ้าพระยา</div>
+  </div>
+
+  <div class="sub">
+    <div class="boat">ไลฟ์สุดพิเศษบนเรือ</div>
+    <div class="nauta">Nauta luxury classic boat</div>
+  </div>
+
+  <div class="slots">
+    <div class="q">รับเพียง <b>3</b> แบรนด์เท่านั้น</div>
+    <div class="ribbon">คิวไลฟ์ก่อนปีใหม่</div>
+  </div>
+
+  <div class="world">
+    <img src="flags.png">
+    <div class="tag">ให้สินค้าไทย<span>ไปเวทีโลก</span></div>
+  </div>
+</body>
+</html>
